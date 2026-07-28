@@ -1,0 +1,15 @@
+condition: gene_name_plus_ncbi
+gene_list_path: null
+metadata_path: raw/gene_summaries/ncbi_hgnc_expanded/replogle_k562/gene_to_ncbi_summary.json
+description_policy_path: null
+description_output_path: data/descriptions/gene_name_plus_ncbi_replogle_hgnc.jsonl
+embedding_model_id: nvidia/llama-embed-nemotron-8b
+embedding_output_path: data/embeddings/gene_name_plus_ncbi_replogle_hgnc.feather
+dataset_name: replogle_k562
+data_dir: data/raw
+predictor_model: linear
+n_folds: 9
+seed: 0
+output_run_dir: experiments/runs/baseline_ncbi_replogle_hgnc
+mock_mode: false
+leaderboard_path: experiments/leaderboard_replogle_sources.csv

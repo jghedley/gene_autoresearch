@@ -1,0 +1,29 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv-*/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+
+# Large downloaded inputs
+data/raw/
+data/metadata/
+raw/gene_summaries/
+scratch/
+models/
+
+# Generated AutoResearch state and artifacts
+workspaces/
+prompts/replogle_k562_ncbi_simple_v3/
+*.log
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

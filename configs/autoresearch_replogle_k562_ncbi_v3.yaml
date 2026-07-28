@@ -1,0 +1,66 @@
+# Validation-only simple v3 AutoResearch condition. Never use for final test scoring.
+condition: generated_policy
+gene_list_path: null
+metadata_sources:
+  - id: ncbi
+    path: raw/gene_summaries/ncbi_hgnc_expanded/replogle_k562/gene_to_ncbi_summary.json
+    format: gene_text_json
+    extraction:
+      type: full
+hgnc_metadata_path: data/metadata/hgnc_complete_set.txt
+description_policy_path: prompts/replogle_k562_ncbi_simple_v3/active_policy.md
+description_output_path: prompts/replogle_k562_ncbi_simple_v3/generated/manual-placeholder.jsonl
+fixed_description_input_path: null
+generation_model_id: gene-describer
+generation_model_revision: null
+generation_require_model_identity: true
+generation_base_url: http://127.0.0.1:8000/v1
+generation_api_key: local
+generation_temperature: 0.0
+generation_max_tokens: 512
+generation_concurrency: 16
+generation_save_every: 10
+generation_timeout: 240.0
+generation_max_retries: 5
+generation_replicate_seed: 0
+generation_use_seed: true
+generation_extra_body:
+  chat_template_kwargs:
+    enable_thinking: false
+embedding_model_id: nvidia/llama-embed-nemotron-8b
+embedding_model_revision: aa3b43a495a9b280d1bdb716da37c54bb495d630
+embedding_output_path: prompts/replogle_k562_ncbi_simple_v3/embeddings/manual-placeholder.feather
+embedding_device: cuda:0
+embedding_torch_dtype: bfloat16
+embedding_batch_size: 64
+embedding_max_seq_length: 512
+embedding_normalize: true
+embedding_output_dtype: float32
+embedding_trust_remote_code: true
+embedding_attention_implementation: null
+embedding_padding_side: null
+dataset_name: replogle_k562
+data_dir: data/raw
+predictor_model: linear
+predictor_k: 3
+n_folds: 9
+seed: 0
+split_id: replogle-k562-sorted-kfold9-shuffle-seed0-v1
+experiment_condition_id: replogle-k562-ncbi-esummary-hgnc-wrapper-simple-v3
+output_run_dir: prompts/replogle_k562_ncbi_simple_v3/runs/manual-placeholder
+runtime_manifest_enabled: true
+runtime_archive_dir: prompts/replogle_k562_ncbi_simple_v3/manifests/manual-placeholder
+runtime_critical_files:
+  - scripts/autoresearch_v3.py
+  - program.md
+  - AGENTS.md
+mock_mode: false
+leaderboard_path: prompts/replogle_k562_ncbi_simple_v3/harness_results.csv
+
+autoresearch_v3:
+  workspace: prompts/replogle_k562_ncbi_simple_v3
+  canonical_policy_path: prompts/original_description_policy.md
+  gene_name_only_config: configs/baseline_gene_name.yaml
+  gene_name_ncbi_hgnc_config: configs/baseline_ncbi_replogle_hgnc.yaml
+  candidate_budget: 20
+  minimum_changed_gene_rate: 0.10

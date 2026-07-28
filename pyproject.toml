@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gene-prompt-autoresearch"
+version = "0.1.0"
+description = "AutoResearch prompt-policy optimisation for gene embeddings"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "openai>=1.0",
+    "pandas",
+    "PyYAML",
+    "pyarrow",
+    "requests",
+    "scikit-learn",
+    "scipy",
+    "sentence-transformers",
+]
+
+[project.optional-dependencies]
+data = [
+    "anndata",
+]
+dev = [
+    "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
